@@ -386,7 +386,7 @@ function drawAim() {
     ctx.fillStyle = '#fff'; ctx.font = '700 16px Georgia';
     ctx.fillText('WEIGHT ' + Math.round(power * 100) + '%', 128, 630);
   } else {
-    ctx.fillText('Mouse / ←→ aim · hold SPACE for weight · release to throw', 120, 630);
+    ctx.fillText('Mouse / ←→ aim · hold SPACE for weight · release to throw · R restart · M mute', 120, 630);
   }
 }
 function drawTitle() {
@@ -464,7 +464,7 @@ function canvasPos(e) {
 cv.addEventListener('mousemove', e => { const p = canvasPos(e); mouse.x = p.x; mouse.y = p.y; });
 cv.addEventListener('mousedown', e => {
   mouse.down = true;
-  if (state === 'title') { resetMatch(); return; }
+  if (state === 'title' || state === 'gameOver') { resetMatch(); return; }
   if (state === 'aim' && turn === 'meat') { state = 'power'; power = 0; powerDir = 1; }
 });
 window.addEventListener('mouseup', () => {
